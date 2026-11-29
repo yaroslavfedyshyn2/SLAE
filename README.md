@@ -5,23 +5,6 @@
 
 ## Архітектура
 ![Архітектура застосунку](docs/architecture.svg)
-```
-Браузер
-   |  HTTPS (443) / HTTP (80)
-   v
- Nginx  ---- віддає статику frontend/ (location /)
-   |  least_conn, /api/
-   +--------> api1 (FastAPI) --+
-   +--------> api2 (FastAPI) --+--> PostgreSQL (користувачі, задачі)
-                               +--> Redis (черга Celery, cancel:{id}, Pub/Sub task:{id})
-                                          |
-                                          v
-                              worker (Celery, concurrency=1)
-                              + додаткові воркери від autoscaler
-                                          |
-                              autoscaler --+--> Docker API (/var/run/docker.sock)
-                                           +--> Redis (admin:containers)
-```
 
 ### Компоненти
 
